@@ -1,9 +1,13 @@
 """Print the kanban board from tasks/*.md frontmatter. Run: uv run board.py [@handle]
 
+Without an argument the handle comes from `git config hackathon.handle` (set it once).
+After `uvx pre-commit install`, the board prints itself after every `git pull`.
+
 Each task file is owned by one person, so the board itself never causes merge conflicts.
 With a handle, it also lists the open "Needs from others" lines that mention that handle.
 """
 
+import subprocess
 import sys
 from pathlib import Path
 
@@ -21,8 +25,13 @@ def read_task(path: Path) -> tuple[dict, str]:
     return meta, body
 
 
+def git_handle() -> str | None:
+    result = subprocess.run(["git", "config", "hackathon.handle"], capture_output=True, text=True)
+    return result.stdout.strip() or None
+
+
 def main() -> None:
-    handle = sys.argv[1] if len(sys.argv) > 1 else None
+    handle = sys.argv[1] if len(sys.argv) > 1 else git_handle()
     tasks = [read_task(p) for p in sorted(Path("tasks").glob("T*.md"))]
     for lane in LANES:
         rows = [m for m, _ in tasks if m.get("status") == lane]

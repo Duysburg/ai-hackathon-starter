@@ -12,7 +12,7 @@ It does not contain product code. The team chooses the product at kickoff. New h
 | `BRIEFING.md` | Team briefing: schedule, how we work, prep before the event, partners. |
 | `AGENTS.md` | Project context, ownership rules and the task protocol. Claude Code (via `CLAUDE.md`), Cursor and Codex read it. |
 | `tasks/` | One file per task: owner, status, priority, owned `paths`, needs, handoff. Copy `tasks/_TEMPLATE.md`. |
-| `board.py` | `uv run board.py [@handle]`: kanban from the task files, plus open requests to you. |
+| `board.py` | Kanban from the task files, plus open requests to you. Prints itself after every `git pull` once hooks are installed. |
 | `PROGRESS.md` | Team state: status, timeline, decisions, log, demo checklist. Append-only. |
 | `DEMO.md` | Pitch structure, live script, backup plan, jury questions. |
 | `ai/llm.py` | `ask(prompt, system=None) -> str` and `ask_json(prompt, Schema) -> Schema`. |
@@ -27,7 +27,8 @@ uv sync
 uv run pytest -q                  # offline, no keys needed
 cp .env.example .env              # fill in keys + LLM_MODEL
 uv run smoke.py                   # expect: [openai] ok
-uvx pre-commit install            # optional: gitleaks + ruff on every commit
+git config hackathon.handle @you  # your GitHub handle, used by board.py
+uvx pre-commit install            # gitleaks + ruff before each commit, task board after each pull
 ```
 
 ## The LLM layer

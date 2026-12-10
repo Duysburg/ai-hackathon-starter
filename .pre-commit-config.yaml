@@ -1,5 +1,8 @@
 # Optional local hooks: uvx pre-commit install
-# The hard gate is GitHub push protection (server-side, works without this).
+# Before every commit: gitleaks + ruff. After every pull (merge or rebase): the task board.
+# The hard gate for secrets is GitHub push protection (server-side, works without this).
+default_install_hook_types: [pre-commit, post-merge, post-rewrite]
+default_stages: [pre-commit]
 repos:
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.0
@@ -11,3 +14,13 @@ repos:
       - id: ruff-check
         args: [--fix]
       - id: ruff-format
+  - repo: local
+    hooks:
+      - id: board
+        name: task board (git config hackathon.handle sets your handle)
+        entry: uv run board.py
+        language: system
+        stages: [post-merge, post-rewrite]
+        always_run: true
+        pass_filenames: false
+        verbose: true

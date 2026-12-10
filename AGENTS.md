@@ -16,7 +16,7 @@ Read this first. Then read `PROGRESS.md` (team state) and the task file you work
 - `PROGRESS.md` is append-only (log lines, decisions). Git merges parallel appends by itself (`.gitattributes`).
 
 ## Task protocol (every agent follows it)
-1. **Start:** `git pull --rebase`. Read `AGENTS.md`, `PROGRESS.md`, your task file, and "For others" of every task you depend on.
+1. **Start:** `git pull --rebase`, then `uv run board.py` (open needs for your human first). Read `AGENTS.md`, `PROGRESS.md`, your task file, and "For others" of every task you depend on.
 2. **Claim:** set `status: doing` in your task file, commit `T##: start`, push. Never work on a task with another owner.
 3. **Work** only inside your `paths`. Need something from another task? Add a line to *your* file under "Needs from others" (`- [ ] T## @handle: what`), push, tell the human. Do not edit their file or their code.
 4. **Hand off:** keep "For others" current: what you built, how to call it, data shapes, gotchas. That section is how agents pass context to each other.

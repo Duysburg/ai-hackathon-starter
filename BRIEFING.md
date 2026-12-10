@@ -16,13 +16,14 @@ Not published yet: team size, submission format, and whether code written before
 1. **One task = one file = one owner.** Every task lives in `tasks/T##-slug.md` with exactly one owner and the folders it owns (`paths`). You and your agents edit only your files and your folders. So nobody fights merge conflicts at 2 am.
 2. **Agents pass context through the task files.** What you built goes into "For others" (signatures, data shapes, gotchas). What you need goes into *your* "Needs from others". `git pull` is the message bus, no extra tools.
 3. **Any agent works.** Claude Code, Cursor and Codex all read `AGENTS.md`. In Claude Code: `/task T07` works on a task by the protocol, `/sync @you` shows what the team needs from you.
-4. **Board:** `uv run board.py` (add `@you` for the open requests to you).
+4. **Board:** prints itself after every `git pull` (once hooks are installed), or run `uv run board.py`.
 5. **All LLM calls go through `ai/llm.py`:** `ask()` for text, `ask_json()` for structured output. OpenAI or Claude via `.env`, traced in Langfuse, cacheable for the demo.
 6. **Main stays green and demoable.** Small commits, push often. CI shows lint and tests, it never blocks.
 
 ## Before Friday (~20 min)
 - [ ] Install [uv](https://docs.astral.sh/uv/) and git; be logged in to GitHub.
 - [ ] Clone this repo, then `uv sync` and `uv run pytest -q` (offline, no keys needed).
+- [ ] `git config hackathon.handle @your-github-handle` and `uvx pre-commit install`: after every `git pull` you see the board and what teammates need from you.
 - [ ] Your coding agent works on your laptop (Claude Code, Cursor or Codex).
 - [ ] Optional: an OpenAI API key **with a hard budget limit**, in `.env` (never commit it). The organisers may hand out credits at kickoff.
 - [ ] Send your GitHub handle, so you get access to the team repo (private, created at kickoff).
