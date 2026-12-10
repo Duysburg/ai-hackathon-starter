@@ -8,7 +8,7 @@ paths: [AGENTS.md]
 ---
 
 ## Goal
-Challenge chosen, pitch sentence and challenge link filled in `AGENTS.md` → The project. Partner notes: `BRIEFING.md`.
+Challenge chosen, pitch sentence and challenge link filled in `AGENTS.md` → The project. Partner notes: the team repo's `BRIEFING.md`, if it has one.
 
 ## Context
 

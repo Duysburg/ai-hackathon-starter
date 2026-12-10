@@ -5,11 +5,10 @@ A starting point for a short team hackathon:
 - **One LLM entry point:** `ask()` for text, `ask_json()` for structured output. It works with OpenAI or Claude, is traced in Langfuse, and has a demo cache for offline replay.
 - **Secret protection:** keys stay out of the repo.
 
-It does not contain product code. The team chooses the product at kickoff. New here? Read `BRIEFING.md`.
+It does not contain product code. The team chooses the product at kickoff. Keep this template generic: event-specific content (schedule, partners, strategy, a `BRIEFING.md`) belongs only in the private team repo you create from it.
 
 | File | Purpose |
 |---|---|
-| `BRIEFING.md` | Team briefing: schedule, how we work, prep before the event, partners. |
 | `AGENTS.md` | Project context, ownership rules and the task protocol. Claude Code (via `CLAUDE.md`), Cursor and Codex read it. |
 | `tasks/` | One file per task: owner, status, priority, owned `paths`, needs, handoff. Copy `tasks/_TEMPLATE.md`. |
 | `board.py` | Kanban from the task files, plus open requests to you. Prints itself after every `git pull` once hooks are installed. |
