@@ -10,7 +10,7 @@
 ## Timeline
 | When | What |
 |---|---|
-| Kickoff | Pick challenge, team, pitch, stack. Fill `AGENTS.md` → The project. Seed `TASKS.md`. Everyone runs `uv run smoke.py`. |
+| Kickoff | Pick challenge, team, pitch, stack. Fill `AGENTS.md` → The project. One task file per person in `tasks/` (T02). Everyone runs `uv run smoke.py`. |
 | Kickoff + ~6 h | Walking skeleton: UI → backend → `ask()`, deployed or runnable on one laptop. |
 | Deadline - 12 h | **Scope freeze.** Core flow works. Cut anything not in the demo path. |
 | Deadline - 4 h | **Feature freeze.** Only bug fixes, demo script, video, README. |
@@ -29,7 +29,7 @@
 
 ## Demo checklist
 - [ ] Core flow works on a clean machine / the deployed URL
-- [ ] Demo script (2-3 min): problem, live demo, why it matters, what's next
+- [ ] Demo script in `DEMO.md` rehearsed twice, once with `LLM_CACHE=on`
 - [ ] Backup: screen recording of the working demo
 - [ ] README: what it is, how to run, team, partner challenge
 - [ ] Submission done (format per organisers) _(fill in at kickoff)_
