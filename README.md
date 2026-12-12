@@ -21,15 +21,11 @@ It does not contain product code. The team chooses the product at kickoff. Keep 
 | `tests/` | Offline tests (no keys, no network). |
 | `.env.example` | Names of all keys and switches. Copy it to `.env`. Never commit `.env`. |
 
-## Setup (5 min, needs [uv](https://docs.astral.sh/uv/))
+## Setup (one command, needs [uv](https://docs.astral.sh/uv/))
 ```bash
-uv sync
-uv run pytest -q                  # offline, no keys needed
-cp .env.example .env              # fill in keys + LLM_MODEL
-uv run smoke.py                   # expect: [openai] ok
-git config hackathon.handle @you  # your GitHub handle, used by board.py
-uvx pre-commit install            # gitleaks + ruff before each commit, task board after each pull
+./setup.sh            # or: ./setup.sh @your-github-username
 ```
+It runs `uv sync` (and `npm install` in `app/` if it exists), sets your handle (`git config hackathon.handle`, used by board.py), installs the hooks (`uvx pre-commit install`: gitleaks + ruff before each commit, task board after each pull), creates `.env` from `.env.example` (fill in keys + `LLM_MODEL`), runs `uv run smoke.py` once a key is set (expect `[openai] ok`), and prints the board. Safe to run again, for example after a new dependency. Offline tests: `uv run pytest -q`.
 
 ## The LLM layer
 ```python

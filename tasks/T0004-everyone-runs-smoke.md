@@ -1,6 +1,6 @@
 ---
 id: T0004
-title: Everyone: clone, uv sync, .env, smoke test passes
+title: "Everyone: clone, ./setup.sh, keys in .env, smoke test passes"
 owner: "@team"
 status: next
 priority: high
